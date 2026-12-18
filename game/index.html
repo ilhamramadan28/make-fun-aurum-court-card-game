@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURUM COURT — The Gilded Card Duel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="ember-canvas" aria-hidden="true"></canvas>
+
+<main id="stage">
+  <!-- Title screen: crest, the four suits, rival ladder, how to play -->
+  <section id="title-screen" class="screen">
+    <div class="crest" aria-hidden="true"><span class="crest-ring"></span><span class="crest-gem">◆</span></div>
+    <h1 id="game-title">AURUM COURT</h1>
+    <p id="game-subtitle">THE GILDED CARD DUEL</p>
+    <p id="title-flavour">Four suits. One turning Tide. Out-read the Court, or be gilded into its floor.</p>
+    <div id="suit-row" aria-label="The four suits"></div>
+    <div id="rival-ladder" aria-label="Choose your rival"></div>
+    <button id="start-duel" class="gold-button" type="button">⚔&nbsp; Begin the Duel</button>
+    <div id="how-to-play">
+      <p><b>Play</b> cards with <span class="key">1–7</span> or a click. <span class="key">Space</span> ends your turn.
+      Click a ready ally, then a foe — or the rival's portrait — to attack.</p>
+      <p><b>The Tide</b> crowns one suit each round: its cards gain <b>+2 Power</b>. Two cards of one suit in a turn
+      sing <b>Harmony</b> (+4 shield); three rising costs cascade into a free draw.
+      Your rival's next intent is always shown — read it, counter it.</p>
+    </div>
+  </section>
+
+  <!-- Duel table: rival hand, both boards, your hand, life and sigils -->
+  <section id="duel-screen" class="screen hidden">
+    <header id="rival-bar" class="duelist-bar">
+      <div id="rival-portrait" class="portrait" title="Attack the rival"></div>
+      <div class="duelist-meta">
+        <div id="rival-name" class="duelist-name">Madame Vesper</div>
+        <div id="rival-intent" class="intent-chip">Intent: —</div>
+      </div>
+      <div id="rival-hand" class="hand rival-hand" aria-label="Rival hand"></div>
+      <div class="vitals">
+        <div id="rival-life" class="life-orb">20</div>
+        <div id="rival-shield" class="shield-chip hidden">🛡 0</div>
+        <div id="rival-deck" class="deck-chip">Deck 24</div>
+      </div>
+    </header>
+
+    <div id="rival-board" class="board-row" aria-label="Rival board"></div>
+
+    <div id="tide-banner">
+      <span id="round-chip">Round 1</span>
+      <span id="tide-chip">🌊 Tide: Ember ▲ +2 Power</span>
+      <span id="combo-chip" class="hidden">♪ Harmony ready</span>
+      <span id="turn-chip">Your turn</span>
+    </div>
+
+    <div id="player-board" class="board-row" aria-label="Your board"></div>
+
+    <footer id="player-bar" class="duelist-bar">
+      <div id="player-portrait" class="portrait player-portrait">🧙</div>
+      <div class="duelist-meta">
+        <div class="duelist-name">You — the Challenger</div>
+        <div id="sigil-row" class="sigil-row" aria-label="Sigils (energy)"></div>
+      </div>
+      <div id="player-hand" class="hand player-hand" aria-label="Your hand"></div>
+      <div class="vitals">
+        <div id="player-life" class="life-orb">20</div>
+        <div id="player-shield" class="shield-chip hidden">🛡 0</div>
+        <div id="player-deck" class="deck-chip">Deck 24</div>
+      </div>
+      <button id="end-turn" class="gold-button" type="button">End Turn ⏎</button>
+    </footer>
+
+    <aside id="duel-log" aria-label="Duel log"></aside>
+    <div id="toast" class="hidden" role="status"></div>
+  </section>
+
+  <!-- Win screen -->
+  <section id="win-screen" class="screen hidden end-screen">
+    <div class="end-crest win-crest" aria-hidden="true">♛</div>
+    <h2 id="win-title">VICTORY — THE COURT BOWS</h2>
+    <p id="win-flavour">Gold leaf rains on the table. The Tide itself applauds.</p>
+    <div id="win-stats" class="end-stats"></div>
+    <button id="win-again" class="gold-button" type="button">Duel the Next Rival →</button>
+    <button id="win-title-button" class="ghost-button" type="button">Return to Title</button>
+  </section>
+
+  <!-- Loss screen -->
+  <section id="loss-screen" class="screen hidden end-screen">
+    <div class="end-crest loss-crest" aria-hidden="true">♟</div>
+    <h2 id="loss-title">DEFEAT — GILDED AND GONE</h2>
+    <p id="loss-flavour">The Court keeps your name in its floor. The Tide will turn again.</p>
+    <div id="loss-stats" class="end-stats"></div>
+    <button id="loss-retry" class="gold-button" type="button">↻ Challenge Again</button>
+    <button id="loss-title-button" class="ghost-button" type="button">Return to Title</button>
+  </section>
+</main>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
